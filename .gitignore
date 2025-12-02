@@ -1,0 +1,21 @@
+# Ignore R temporary files
+.Rhistory
+.RData
+.Rproj.user/
+
+# Ignore VS Code workspace settings
+.vscode/
+
+
+# Ignore PNG
+*.png
+
+# Ignore CSV/TSV
+*.[tc]sv
+
+# Ignore txt files
+*.txt
+
+# Ignore gtf
+*.gtf
+

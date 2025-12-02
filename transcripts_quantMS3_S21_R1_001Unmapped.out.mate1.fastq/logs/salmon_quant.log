@@ -1,0 +1,170 @@
+[2025-11-23 22:46:44.719] [jointLog] [info] setting maxHashResizeThreads to 128
+[2025-11-23 22:46:44.719] [jointLog] [info] Fragment incompatibility prior below threshold.  Incompatible fragments will be ignored.
+[2025-11-23 22:46:44.719] [jointLog] [info] Usage of --validateMappings implies use of minScoreFraction. Since not explicitly specified, it is being set to 0.65
+[2025-11-23 22:46:44.719] [jointLog] [info] Setting consensusSlack to selective-alignment default of 0.35.
+[2025-11-23 22:46:44.719] [jointLog] [info] parsing read library format
+[2025-11-23 22:46:44.720] [jointLog] [info] There is 1 library.
+[2025-11-23 22:46:44.741] [jointLog] [info] Loading pufferfish index
+[2025-11-23 22:46:44.758] [jointLog] [info] Loading dense pufferfish index.
+[2025-11-23 22:48:23.609] [jointLog] [info] done
+[2025-11-23 22:48:23.648] [jointLog] [info] Index contained 178,158 targets
+[2025-11-23 22:48:23.730] [jointLog] [info] Number of decoys : 24
+[2025-11-23 22:48:23.730] [jointLog] [info] First decoy index : 178,134 
+[2025-11-23 22:48:27.830] [jointLog] [info] Thread saw mini-batch with a maximum of 70.22% zero probability fragments
+[2025-11-23 22:48:27.937] [jointLog] [info] Thread saw mini-batch with a maximum of 72.18% zero probability fragments
+[2025-11-23 22:48:27.979] [jointLog] [info] Thread saw mini-batch with a maximum of 71.26% zero probability fragments
+[2025-11-23 22:48:28.091] [jointLog] [info] Thread saw mini-batch with a maximum of 70.90% zero probability fragments
+[2025-11-23 22:48:28.163] [jointLog] [info] Thread saw mini-batch with a maximum of 70.84% zero probability fragments
+[2025-11-23 22:48:28.190] [jointLog] [info] Thread saw mini-batch with a maximum of 69.24% zero probability fragments
+[2025-11-23 22:48:28.212] [jointLog] [info] Thread saw mini-batch with a maximum of 70.16% zero probability fragments
+[2025-11-23 22:48:28.308] [jointLog] [info] Thread saw mini-batch with a maximum of 71.34% zero probability fragments
+[2025-11-23 22:48:28.478] [jointLog] [info] Thread saw mini-batch with a maximum of 69.44% zero probability fragments
+[2025-11-23 22:48:28.565] [jointLog] [info] Thread saw mini-batch with a maximum of 69.60% zero probability fragments
+[2025-11-23 22:48:28.572] [jointLog] [info] Thread saw mini-batch with a maximum of 71.68% zero probability fragments
+[2025-11-23 22:48:28.655] [jointLog] [info] Thread saw mini-batch with a maximum of 70.18% zero probability fragments
+[2025-11-23 22:48:28.684] [jointLog] [info] Thread saw mini-batch with a maximum of 69.40% zero probability fragments
+[2025-11-23 22:48:28.689] [jointLog] [info] Thread saw mini-batch with a maximum of 69.18% zero probability fragments
+[2025-11-23 22:48:28.724] [jointLog] [info] Thread saw mini-batch with a maximum of 69.22% zero probability fragments
+[2025-11-23 22:48:28.758] [jointLog] [info] Thread saw mini-batch with a maximum of 69.72% zero probability fragments
+[2025-11-23 22:48:28.760] [jointLog] [info] Thread saw mini-batch with a maximum of 69.86% zero probability fragments
+[2025-11-23 22:48:28.774] [jointLog] [info] Thread saw mini-batch with a maximum of 70.28% zero probability fragments
+[2025-11-23 22:48:28.778] [jointLog] [info] Thread saw mini-batch with a maximum of 69.84% zero probability fragments
+[2025-11-23 22:48:28.815] [jointLog] [info] Thread saw mini-batch with a maximum of 69.38% zero probability fragments
+[2025-11-23 22:48:28.828] [jointLog] [info] Thread saw mini-batch with a maximum of 70.86% zero probability fragments
+[2025-11-23 22:48:28.936] [jointLog] [info] Thread saw mini-batch with a maximum of 70.48% zero probability fragments
+[2025-11-23 22:48:28.938] [jointLog] [info] Thread saw mini-batch with a maximum of 70.02% zero probability fragments
+[2025-11-23 22:48:28.961] [jointLog] [info] Thread saw mini-batch with a maximum of 70.26% zero probability fragments
+[2025-11-23 22:48:29.088] [jointLog] [info] Thread saw mini-batch with a maximum of 69.84% zero probability fragments
+[2025-11-23 22:48:29.098] [jointLog] [info] Thread saw mini-batch with a maximum of 70.54% zero probability fragments
+[2025-11-23 22:48:29.126] [jointLog] [info] Thread saw mini-batch with a maximum of 70.74% zero probability fragments
+[2025-11-23 22:48:29.164] [jointLog] [info] Thread saw mini-batch with a maximum of 70.18% zero probability fragments
+[2025-11-23 22:48:29.184] [jointLog] [info] Thread saw mini-batch with a maximum of 69.46% zero probability fragments
+[2025-11-23 22:48:29.195] [jointLog] [info] Thread saw mini-batch with a maximum of 71.06% zero probability fragments
+[2025-11-23 22:48:29.239] [jointLog] [info] Thread saw mini-batch with a maximum of 70.90% zero probability fragments
+[2025-11-23 22:48:29.245] [jointLog] [info] Thread saw mini-batch with a maximum of 69.56% zero probability fragments
+[2025-11-23 22:48:29.247] [jointLog] [info] Thread saw mini-batch with a maximum of 69.60% zero probability fragments
+[2025-11-23 22:48:29.280] [jointLog] [info] Thread saw mini-batch with a maximum of 70.72% zero probability fragments
+[2025-11-23 22:48:29.300] [jointLog] [info] Thread saw mini-batch with a maximum of 70.92% zero probability fragments
+[2025-11-23 22:48:29.323] [jointLog] [info] Thread saw mini-batch with a maximum of 70.70% zero probability fragments
+[2025-11-23 22:48:29.327] [jointLog] [info] Thread saw mini-batch with a maximum of 69.28% zero probability fragments
+[2025-11-23 22:48:29.329] [jointLog] [info] Thread saw mini-batch with a maximum of 70.90% zero probability fragments
+[2025-11-23 22:48:29.331] [jointLog] [info] Thread saw mini-batch with a maximum of 70.30% zero probability fragments
+[2025-11-23 22:48:29.336] [jointLog] [info] Thread saw mini-batch with a maximum of 69.28% zero probability fragments
+[2025-11-23 22:48:29.353] [jointLog] [info] Thread saw mini-batch with a maximum of 70.58% zero probability fragments
+[2025-11-23 22:48:29.355] [jointLog] [info] Thread saw mini-batch with a maximum of 70.28% zero probability fragments
+[2025-11-23 22:48:29.369] [jointLog] [info] Thread saw mini-batch with a maximum of 71.30% zero probability fragments
+[2025-11-23 22:48:29.401] [jointLog] [info] Thread saw mini-batch with a maximum of 69.60% zero probability fragments
+[2025-11-23 22:48:29.417] [jointLog] [info] Thread saw mini-batch with a maximum of 68.92% zero probability fragments
+[2025-11-23 22:48:29.430] [jointLog] [info] Thread saw mini-batch with a maximum of 70.24% zero probability fragments
+[2025-11-23 22:48:29.442] [jointLog] [info] Thread saw mini-batch with a maximum of 70.44% zero probability fragments
+[2025-11-23 22:48:29.456] [jointLog] [info] Thread saw mini-batch with a maximum of 69.96% zero probability fragments
+[2025-11-23 22:48:29.475] [jointLog] [info] Thread saw mini-batch with a maximum of 70.74% zero probability fragments
+[2025-11-23 22:48:29.481] [jointLog] [info] Thread saw mini-batch with a maximum of 71.66% zero probability fragments
+[2025-11-23 22:48:29.483] [jointLog] [info] Thread saw mini-batch with a maximum of 70.56% zero probability fragments
+[2025-11-23 22:48:29.505] [jointLog] [info] Thread saw mini-batch with a maximum of 71.68% zero probability fragments
+[2025-11-23 22:48:29.519] [jointLog] [info] Thread saw mini-batch with a maximum of 71.94% zero probability fragments
+[2025-11-23 22:48:29.520] [jointLog] [info] Thread saw mini-batch with a maximum of 71.24% zero probability fragments
+[2025-11-23 22:48:29.525] [jointLog] [info] Thread saw mini-batch with a maximum of 71.56% zero probability fragments
+[2025-11-23 22:48:29.603] [jointLog] [info] Thread saw mini-batch with a maximum of 70.48% zero probability fragments
+[2025-11-23 22:48:29.609] [jointLog] [info] Thread saw mini-batch with a maximum of 69.80% zero probability fragments
+[2025-11-23 22:48:29.611] [jointLog] [info] Thread saw mini-batch with a maximum of 70.22% zero probability fragments
+[2025-11-23 22:48:29.613] [jointLog] [info] Thread saw mini-batch with a maximum of 70.22% zero probability fragments
+[2025-11-23 22:48:29.617] [jointLog] [info] Thread saw mini-batch with a maximum of 69.56% zero probability fragments
+[2025-11-23 22:48:29.623] [jointLog] [info] Thread saw mini-batch with a maximum of 68.86% zero probability fragments
+[2025-11-23 22:48:29.634] [jointLog] [info] Thread saw mini-batch with a maximum of 70.34% zero probability fragments
+[2025-11-23 22:48:29.648] [jointLog] [info] Thread saw mini-batch with a maximum of 71.28% zero probability fragments
+[2025-11-23 22:48:29.674] [jointLog] [info] Thread saw mini-batch with a maximum of 70.80% zero probability fragments
+[2025-11-23 22:48:29.695] [jointLog] [info] Thread saw mini-batch with a maximum of 70.86% zero probability fragments
+[2025-11-23 22:48:29.696] [jointLog] [info] Thread saw mini-batch with a maximum of 71.16% zero probability fragments
+[2025-11-23 22:48:29.719] [jointLog] [info] Thread saw mini-batch with a maximum of 70.90% zero probability fragments
+[2025-11-23 22:48:29.743] [jointLog] [info] Thread saw mini-batch with a maximum of 70.04% zero probability fragments
+[2025-11-23 22:48:29.766] [jointLog] [info] Thread saw mini-batch with a maximum of 71.24% zero probability fragments
+[2025-11-23 22:48:29.778] [jointLog] [info] Thread saw mini-batch with a maximum of 70.90% zero probability fragments
+[2025-11-23 22:48:29.802] [jointLog] [info] Thread saw mini-batch with a maximum of 70.04% zero probability fragments
+[2025-11-23 22:48:29.806] [jointLog] [info] Thread saw mini-batch with a maximum of 69.90% zero probability fragments
+[2025-11-23 22:48:29.820] [jointLog] [info] Thread saw mini-batch with a maximum of 69.44% zero probability fragments
+[2025-11-23 22:48:29.821] [jointLog] [info] Thread saw mini-batch with a maximum of 69.94% zero probability fragments
+[2025-11-23 22:48:29.830] [jointLog] [info] Thread saw mini-batch with a maximum of 70.10% zero probability fragments
+[2025-11-23 22:48:29.842] [jointLog] [info] Thread saw mini-batch with a maximum of 70.70% zero probability fragments
+[2025-11-23 22:48:29.873] [jointLog] [info] Thread saw mini-batch with a maximum of 71.20% zero probability fragments
+[2025-11-23 22:48:29.893] [jointLog] [info] Thread saw mini-batch with a maximum of 69.76% zero probability fragments
+[2025-11-23 22:48:29.901] [jointLog] [info] Thread saw mini-batch with a maximum of 69.70% zero probability fragments
+[2025-11-23 22:48:29.939] [jointLog] [info] Thread saw mini-batch with a maximum of 70.40% zero probability fragments
+[2025-11-23 22:48:29.942] [jointLog] [info] Thread saw mini-batch with a maximum of 69.68% zero probability fragments
+[2025-11-23 22:48:29.944] [jointLog] [info] Thread saw mini-batch with a maximum of 69.90% zero probability fragments
+[2025-11-23 22:48:29.968] [jointLog] [info] Thread saw mini-batch with a maximum of 69.06% zero probability fragments
+[2025-11-23 22:48:29.979] [jointLog] [info] Thread saw mini-batch with a maximum of 70.86% zero probability fragments
+[2025-11-23 22:48:29.998] [jointLog] [info] Thread saw mini-batch with a maximum of 70.76% zero probability fragments
+[2025-11-23 22:48:30.003] [jointLog] [info] Thread saw mini-batch with a maximum of 70.84% zero probability fragments
+[2025-11-23 22:48:30.008] [jointLog] [info] Thread saw mini-batch with a maximum of 71.28% zero probability fragments
+[2025-11-23 22:48:30.022] [jointLog] [info] Thread saw mini-batch with a maximum of 70.90% zero probability fragments
+[2025-11-23 22:48:30.034] [jointLog] [info] Thread saw mini-batch with a maximum of 71.76% zero probability fragments
+[2025-11-23 22:48:30.070] [jointLog] [info] Thread saw mini-batch with a maximum of 71.06% zero probability fragments
+[2025-11-23 22:48:30.074] [jointLog] [info] Thread saw mini-batch with a maximum of 69.88% zero probability fragments
+[2025-11-23 22:48:30.083] [jointLog] [info] Thread saw mini-batch with a maximum of 71.44% zero probability fragments
+[2025-11-23 22:48:30.123] [jointLog] [info] Thread saw mini-batch with a maximum of 70.60% zero probability fragments
+[2025-11-23 22:48:30.123] [jointLog] [info] Thread saw mini-batch with a maximum of 69.88% zero probability fragments
+[2025-11-23 22:48:30.134] [jointLog] [info] Thread saw mini-batch with a maximum of 69.68% zero probability fragments
+[2025-11-23 22:48:30.169] [jointLog] [info] Thread saw mini-batch with a maximum of 70.74% zero probability fragments
+[2025-11-23 22:48:30.187] [jointLog] [info] Thread saw mini-batch with a maximum of 70.36% zero probability fragments
+[2025-11-23 22:48:30.192] [jointLog] [info] Thread saw mini-batch with a maximum of 70.72% zero probability fragments
+[2025-11-23 22:48:30.234] [jointLog] [info] Thread saw mini-batch with a maximum of 70.08% zero probability fragments
+[2025-11-23 22:48:30.243] [jointLog] [info] Thread saw mini-batch with a maximum of 70.72% zero probability fragments
+[2025-11-23 22:48:30.249] [jointLog] [info] Thread saw mini-batch with a maximum of 71.08% zero probability fragments
+[2025-11-23 22:48:30.251] [jointLog] [info] Thread saw mini-batch with a maximum of 69.92% zero probability fragments
+[2025-11-23 22:48:30.260] [jointLog] [info] Thread saw mini-batch with a maximum of 70.82% zero probability fragments
+[2025-11-23 22:48:30.261] [jointLog] [info] Thread saw mini-batch with a maximum of 70.50% zero probability fragments
+[2025-11-23 22:48:30.267] [jointLog] [info] Thread saw mini-batch with a maximum of 71.00% zero probability fragments
+[2025-11-23 22:48:30.358] [jointLog] [info] Thread saw mini-batch with a maximum of 70.54% zero probability fragments
+[2025-11-23 22:48:30.360] [jointLog] [info] Thread saw mini-batch with a maximum of 71.12% zero probability fragments
+[2025-11-23 22:48:30.434] [jointLog] [info] Thread saw mini-batch with a maximum of 71.80% zero probability fragments
+[2025-11-23 22:48:30.465] [jointLog] [info] Thread saw mini-batch with a maximum of 69.66% zero probability fragments
+[2025-11-23 22:48:30.496] [jointLog] [info] Thread saw mini-batch with a maximum of 71.60% zero probability fragments
+[2025-11-23 22:48:30.498] [jointLog] [info] Thread saw mini-batch with a maximum of 70.00% zero probability fragments
+[2025-11-23 22:48:30.508] [jointLog] [info] Thread saw mini-batch with a maximum of 70.72% zero probability fragments
+[2025-11-23 22:48:30.515] [jointLog] [info] Thread saw mini-batch with a maximum of 70.14% zero probability fragments
+[2025-11-23 22:48:30.534] [jointLog] [info] Thread saw mini-batch with a maximum of 71.10% zero probability fragments
+[2025-11-23 22:48:30.536] [jointLog] [info] Thread saw mini-batch with a maximum of 71.42% zero probability fragments
+[2025-11-23 22:48:30.542] [jointLog] [info] Thread saw mini-batch with a maximum of 71.26% zero probability fragments
+[2025-11-23 22:48:30.573] [jointLog] [info] Thread saw mini-batch with a maximum of 69.46% zero probability fragments
+[2025-11-23 22:48:30.665] [jointLog] [info] Thread saw mini-batch with a maximum of 70.38% zero probability fragments
+[2025-11-23 22:48:30.727] [jointLog] [info] Thread saw mini-batch with a maximum of 70.06% zero probability fragments
+[2025-11-23 22:48:30.750] [jointLog] [info] Thread saw mini-batch with a maximum of 71.34% zero probability fragments
+[2025-11-23 22:48:30.761] [jointLog] [info] Thread saw mini-batch with a maximum of 70.84% zero probability fragments
+[2025-11-23 22:48:30.766] [jointLog] [info] Thread saw mini-batch with a maximum of 71.96% zero probability fragments
+[2025-11-23 22:48:30.780] [jointLog] [info] Thread saw mini-batch with a maximum of 70.36% zero probability fragments
+[2025-11-23 22:48:30.780] [jointLog] [info] Thread saw mini-batch with a maximum of 70.80% zero probability fragments
+[2025-11-23 22:48:30.793] [jointLog] [info] Thread saw mini-batch with a maximum of 71.14% zero probability fragments
+[2025-11-23 22:48:30.794] [jointLog] [info] Thread saw mini-batch with a maximum of 69.00% zero probability fragments
+[2025-11-23 22:48:30.802] [jointLog] [info] Thread saw mini-batch with a maximum of 70.60% zero probability fragments
+[2025-11-23 22:48:30.838] [jointLog] [info] Thread saw mini-batch with a maximum of 70.60% zero probability fragments
+[2025-11-23 22:48:30.898] [jointLog] [info] Computed 2,627 rich equivalence classes for further processing
+[2025-11-23 22:48:30.898] [jointLog] [info] Counted 11,512 total reads in the equivalence classes 
+[2025-11-23 22:48:30.899] [fileLog] [info] 
+At end of round 0
+==================
+Observed 676498 total fragments (676498 in most recent round)
+
+[2025-11-23 22:48:30.981] [jointLog] [warning] 4.45293% of fragments were shorter than the k used to build the index.
+If this fraction is too large, consider re-building the index with a smaller k.
+The minimum read size found was 15.
+
+
+[2025-11-23 22:48:30.981] [jointLog] [info] Number of mappings discarded because of alignment score : 821,876
+[2025-11-23 22:48:30.981] [jointLog] [info] Number of fragments entirely discarded because of alignment score : 50,088
+[2025-11-23 22:48:30.981] [jointLog] [info] Number of fragments discarded because they are best-mapped to decoys : 45,291
+[2025-11-23 22:48:30.981] [jointLog] [info] Number of fragments discarded because they have only dovetail (discordant) mappings to valid targets : 0
+[2025-11-23 22:48:30.989] [jointLog] [warning] Only 11512 fragments were mapped, but the number of burn-in fragments was set to 5000000.
+The effective lengths have been computed using the observed mappings.
+
+[2025-11-23 22:48:30.989] [jointLog] [info] Mapping rate = 1.7017%
+
+[2025-11-23 22:48:30.989] [jointLog] [info] finished quantifyLibrary()
+[2025-11-23 22:48:30.996] [jointLog] [info] Starting optimizer
+[2025-11-23 22:48:31.040] [jointLog] [info] Marked 0 weighted equivalence classes as degenerate
+[2025-11-23 22:48:31.046] [jointLog] [info] iteration = 0 | max rel diff. = 5.37457
+[2025-11-23 22:48:31.441] [jointLog] [info] iteration = 100 | max rel diff. = 0.221323
+[2025-11-23 22:48:31.694] [jointLog] [info] iteration = 165 | max rel diff. = 0.00708448
+[2025-11-23 22:48:31.698] [jointLog] [info] Finished optimizer
+[2025-11-23 22:48:31.698] [jointLog] [info] writing output 
+

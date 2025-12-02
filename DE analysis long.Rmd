@@ -1,0 +1,213 @@
+---
+title: "R Notebook"
+output: html_notebook
+---
+
+
+```{r}
+############################################################
+### 0. Load libraries
+############################################################
+BiocManager::install("fgsea")  # Uncomment if fgsea is not installed
+library(fgsea)
+
+library(tximport)
+library(data.table)
+library(ggplot2)
+library(pheatmap)
+```
+```{r}
+############################################################
+### 1. Define sample table
+############################################################
+#setwd("C:/Users/ebros/OneDrive - huji.ac.il/simon lab/mitosis/salmon pipeline")
+
+samples <- data.frame(
+  sample = c("transcripts_quant_KAPA1_S17", "transcripts_quant_KAPA4PLUS_S18"),
+  condition = c("NT", "TSA"),
+  stringsAsFactors = FALSE
+)
+
+# paths to salmon quant files
+files <- file.path(samples$sample, "quant.sf")
+names(files) <- samples$condition
+
+```
+
+```{r}
+############################################################
+### 2. Build transcript-to-gene mapping (tx2gene)
+###    from your GTF file
+############################################################
+
+tx2gene <- read.delim("tx2gene.tsv", header = FALSE,
+                      col.names = c("transcript_id", "gene_id"))
+```
+
+
+```{r}
+############################################################
+### 3. Import Salmon quant files
+############################################################
+
+txi <- tximport(
+  files,
+  type = "salmon",
+  tx2gene = tx2gene,
+  countsFromAbundance = "no"   # important when doing custom normalization
+)
+```
+
+```{r}
+############################################################
+### 4. Spike-in normalization
+###    (spike-ins were mapped separately – YOUR CASE)
+############################################################
+
+# Example: spike_in_counts.txt is a simple file:
+# sample   counts
+# sample1  123456
+# sample2  172344
+
+spike <- read.table("spike_in_counts_long.txt", header=TRUE)
+
+# Compute size factors = inverse of spike-in counts
+# (higher spike → smaller size factor)
+norm_factors <- spike$counts / median(spike$counts)
+# Apply to tximport counts
+norm_counts <- sweep(txi$counts, 2, norm_factors, FUN="/")
+```
+
+
+```{r}
+############################################################
+### 5. log2 transform normalized counts
+############################################################
+
+log_counts <- log2(norm_counts + 1)
+```
+
+```{r}
+############################################################
+### 6. PCA plot
+############################################################
+# pca <- prcomp(t(log_counts), scale.=TRUE)
+
+# pca_df <- data.frame(
+#   sample = colnames(log_counts),
+#   PC1 = pca$x[,1],
+#   PC2 = pca$x[,2]
+# )
+
+# ggplot(pca_df, aes(x=PC1, y=PC2, label=sample)) +
+#   geom_point(size=4) +
+#   geom_text(vjust=-1) +
+#   theme_bw() +
+#   ggtitle("PCA of spike-in normalized counts")
+```
+
+```{r}
+############################################################
+### 7. Heatmap 
+############################################################
+# Plot heatmap without clustering
+pheatmap(log_counts,
+         cluster_rows = FALSE,
+         cluster_cols = FALSE,
+         show_rownames = FALSE,  # change to TRUE if you want gene names
+         main = "Spike-in normalized expression",
+         scale = "none")
+```
+
+```{r}
+############################################################
+### 8. plot log2foldchange
+############################################################
+log2FC <- log2((norm_counts[ , "TSA"] + 1) / (norm_counts[ , "NT"] + 1))
+fc_table <- data.frame(
+  transcript = rownames(norm_counts),
+  log2FC = log2FC
+)
+
+# Optional: add gene symbols if available
+#fc_table$symbol <- tx2gene$gene_id[match(fc_table$transcript, tx2gene$transcript_id)]
+
+library(ggplot2)
+
+ggplot(fc_table, aes(x = log2FC, y = abs(log2FC))) +
+  geom_point(alpha = 0.5) +
+  geom_vline(xintercept = 0, linetype="dashed") +
+  xlab("log2(TSA / NT)") +
+  ylab("Magnitude") +
+  ggtitle("Transcript changes NT → TSA") +
+  theme_bw()
+```
+
+
+```{r}
+############################################################
+### 9. create table with log2FC bigger than 2, and smmaller than -2
+############################################################
+increased_in_TSA <- fc_table[fc_table$log2FC > 2, ]
+decreased_in_TSA <- fc_table[fc_table$log2FC < -4, ]
+writeLines(increased_in_TSA$transcript, "transcript_increased_in_TSA_long.txt")
+writeLines(decreased_in_TSA$transcript, "transcript_very_decreased_in_TSA_long.txt")
+writeLines(names(norm_counts[ , "NT"][ norm_counts[ , "NT"] > 5]), "transcript_expressed_in_NT_long.txt")
+writeLines(names(norm_counts[ , "TSA"][norm_counts[,"TSA"] > 5]), "transcript_expressed_in_TSA_long.txt")
+head(names(norm_counts[,"NT"][ norm_counts[,"NT"] > 50 ]))
+```
+
+
+```{r}
+############################################################
+### 10. run GSEA
+############################################################
+
+# Prepare ranked vector: named vector log2FC
+ranks <- setNames(fc_table$log2FC, fc_table$transcript)
+# Load gene sets (KEGG/GO etc.) - example using msigdbr
+library(msigdbr)
+gene_sets <- msigdbr(species="Homo sapiens", category="H")  # Hallmark gene sets
+gs_list <- split(gene_sets$gene_symbol, gene_sets$gs_name)
+
+# Run fgsea
+fgseaRes <- fgsea(pathways = gs_list, stats = ranks)
+
+# Sort by NES (normalized enrichment score)
+fgseaRes <- fgseaRes[order(-abs(fgseaRes$NES)), ]
+```
+
+
+```{r}
+############################################################
+### 11. plot top 50 GSEA
+############################################################
+
+library(ggplot2)
+
+topPathways <- head(fgseaRes, 50)
+p <- ggplot(topPathways, aes(x = reorder(pathway, NES), y = NES, fill = NES > 0)) +
+  geom_bar(stat="identity") +
+  coord_flip() +
+  scale_fill_manual(values=c("red","blue"), labels=c("Depleted in TSA", "Enriched in TSA")) +
+  ylab("Normalized Enrichment Score (NES)") +
+  xlab("Pathway") +
+  ggtitle("Top enriched/depleted pathways TSA vs NT - long reads")
+p
+ggsave("Top enriched_depleted pathways TSA vs NT - long.png", plot = p, width = 8, height = 6, dpi = 300)
+```
+
+
+```{r}
+############################################################
+### 12. find unique to NT and TSA transcripts
+############################################################
+# unique transcripts in NT not existing in TSA
+unique_to_NT <- setdiff(names(norm_counts[ , "NT"][ norm_counts[ ,"NT"] > 15]), 
+                        names(norm_counts[ , "TSA"][ norm_counts[ , "TSA"] > 15]))
+writeLines(unique_to_NT, "transcript_unique_to_NT.txt")
+
+unique_to_TSA <- setdiff(names(norm_counts[ , "TSA"][ norm_counts[ ,"TSA"] > 15]), 
+                        names(norm_counts[ , "NT"][ norm_counts[ , "NT"] > 15]))
+writeLines(unique_to_TSA, "transcript_unique_to_TSA.txt")
+```

@@ -1,0 +1,166 @@
+---
+title: "R Notebook"
+output: html_notebook
+---
+
+```{r}
+############################################################
+### 0. Load libraries
+############################################################
+install.packages("BiocManager")
+BiocManager::install("tximport")
+BiocManager::install("DESeq2")
+BiocManager::install("GenomicFeatures")
+BiocManager::install("txdbmaker")
+
+BiocManager::install("AnnotationDbi")
+BiocManager::install("org.Hs.eg.db")   # if human
+library(tximport)
+library(DESeq2)
+library(GenomicFeatures)
+library(tidyverse)
+library(txdbmaker)
+library(org.Hs.eg.db)
+library(AnnotationDbi)
+
+```
+
+```{r}
+############################################################
+### 1. Define sample table
+############################################################
+#setwd("C:/Users/ebros/OneDrive - huji.ac.il/simon lab/mitosis/salmon pipeline")
+
+samples <- data.frame(
+  sample = c("transcripts_quantMS3_S21_R1_001Unmapped.out.mate1.fastq", "transcripts_quantMSPLUS_S22_R1_001Unmapped.out.mate1.fastq"),
+  condition = c("NT", "TSA"),
+  stringsAsFactors = FALSE
+)
+
+# paths to salmon quant files
+files <- file.path(samples$sample, "quant.sf")
+names(files) <- samples$sample
+
+```
+
+
+```{r}
+############################################################
+### 2. Build transcript-to-gene mapping (tx2gene)
+###    from your GTF file
+############################################################
+# gtf <- "GCF_009914755.1_T2T-CHM13v2.0_genomic.gtf"  # <-- set your GTF here
+# library(BiocParallel)
+
+# txdb <- makeTxDbFromGFF(
+#   gtf,
+#   format = "gtf",
+#   BPPARAM = SnowParam(workers = 4)
+# )
+# #txdb <- makeTxDbFromGFF(gtf)
+
+# k <- keys(txdb, keytype = "TXNAME")
+# tx2gene <- select(
+#   txdb,
+#   keys = k,
+#   keytype = "TXNAME",
+#   columns = c("GENEID")
+# )
+tx2gene <- read.delim("tx2gene.tsv", header = FALSE,
+                      col.names = c("transcript_id", "gene_id"))
+
+
+```
+
+
+
+```{r}
+# Optional: add gene symbols
+# Requires org.Hs.eg.db or equivalent
+# sym <- AnnotationDbi::select(org.Hs.eg.db, keys=tx2gene$GENEID,
+#                              keytype="ENSEMBL", columns="SYMBOL")
+# tx2gene <- left_join(tx2gene, sym, by=c("GENEID"="ENSEMBL"))
+#tx2gene$GENEID <- gsub("GeneID:", "", tx2gene$GENEID)
+
+# tx2gene$SYMBOL <- mapIds(
+#     org.Hs.eg.db,
+#     keys = tx2gene$GENEID,
+#     keytype = "ENTREZID",
+#     column = "SYMBOL"
+# )
+
+# keytypes(txdb)
+# keytypes(org.Hs.eg.db)
+
+############################################################
+### 3. Import Salmon quant files
+############################################################
+
+txi <- tximport(
+  files,
+  type = "salmon",
+  tx2gene = tx2gene,
+  countsFromAbundance = "no"   # important when doing custom normalization
+)
+
+```
+
+
+```{r}
+############################################################
+### 4. Make DESeq2 object
+############################################################
+dds <- DESeqDataSetFromTximport(
+  txi,
+  colData = samples,
+  design = ~ condition
+)
+```
+
+
+```{r}
+############################################################
+### 5. Spike-in normalization
+###    (spike-ins were mapped separately – YOUR CASE)
+############################################################
+
+# Example: spike_in_counts.txt is a simple file:
+# sample   counts
+# sample1  123456
+# sample2  172344
+
+spike <- read.table("spike_in_counts.txt", header=TRUE)
+
+# Compute size factors = inverse of spike-in counts
+# (higher spike → smaller size factor)
+norm_factors <- spike$counts / median(spike$counts)
+sizeFactors(dds) <- norm_factors
+```
+
+
+```{r}
+############################################################
+### 6. Run DESeq2 with spike-in size factors
+############################################################
+dds <- DESeq(dds)
+
+res <- results(dds)
+
+```
+
+
+```{r}
+############################################################
+### 7. Add gene names and output
+############################################################
+out <- as.data.frame(res) %>%
+  rownames_to_column("gene_id")
+
+# Add gene symbols from tx2gene mapping if you enriched it above
+out <- left_join(out, tx2gene %>% distinct(GENEID), 
+                 by = c("gene_id" = "GENEID"))
+
+write.csv(out, "DE_results_with_names.csv", row.names = FALSE)
+```
+
+

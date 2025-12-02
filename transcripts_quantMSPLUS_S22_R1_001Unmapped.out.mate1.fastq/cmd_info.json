@@ -1,0 +1,9 @@
+{
+    "salmon_version": "1.10.3",
+    "index": "/sci/labs/itamarsi/eliana.roseman/mitosis/mapped_ecoli/mapped_hela/annotation_files/salmon_chm13_index",
+    "libType": "SR",
+    "unmatedReads": "/sci/labs/itamarsi/eliana.roseman/mitosis/mapped_ecoli/ecoli_sample_sharon_MSPLUS_S22_R1_001Unmapped.out.mate1.fastq",
+    "validateMappings": [],
+    "output": "/sci/labs/itamarsi/eliana.roseman/mitosis/mapped_ecoli/mapped_hela/annotation_files/transcripts_quantMSPLUS_S22_R1_001Unmapped.out.mate1.fastq",
+    "auxDir": "aux_info"
+}
